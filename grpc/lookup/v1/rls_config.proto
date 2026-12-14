@@ -208,9 +208,12 @@ message RouteLookupConfig {
   int64 cache_size_bytes = 7;
 
   // This is a list of all the possible targets that can be returned by the
-  // lookup service.  If a target not on this list is returned, it will be
-  // treated the same as an unhealthy target.
-  repeated string valid_targets = 8;
+  // lookup service.
+  //
+  // Deprecated: not implemented.  gRPC clients ignore this field and route to
+  // whatever target the lookup service returns, so it does not constrain where
+  // RPCs can go.
+  repeated string valid_targets = 8 [deprecated = true];
 
   // This value provides a default target to use if needed.  If set, it will be
   // used if RLS returns an error, times out, or returns an invalid response.
